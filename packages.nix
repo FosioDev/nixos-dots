@@ -95,13 +95,13 @@
       };
     };
 
-    gamemode.enable = true;
-    steam = {
-      enable = true;
-      remotePlay.openFirewall = true;
-      dedicatedServer.openFirewall = true;
-      localNetworkGameTransfers.openFirewall = true;
-    };
+    # gamemode.enable = true;
+    # steam = {
+    #   enable = true;
+    #   remotePlay.openFirewall = true;
+    #   dedicatedServer.openFirewall = true;
+    #   localNetworkGameTransfers.openFirewall = true;
+    # };
   };
 
   hardware = {
@@ -184,7 +184,7 @@
     ## Code ##
     ##########
 
-    vscode-fhs
+    # vscode-fhs
     spkgs.neovim
     tree-sitter
     ripgrep
@@ -248,7 +248,8 @@
     ## Terminal ##
     ##############
 
-    zip unzip unrar gnutar p7zip bzip2
+    zip unzip gnutar p7zip bzip2
+    unar unrar-wrapper
     openssl wget curl git tree
     xdg-utils usbutils exiftool
     f2fs-tools exfat lm_sensors
@@ -335,15 +336,15 @@
     librewolf
     firefox
     chromium
-    floorp-bin
+    # floorp-bin
 
 
     evince # Смотреть документы (так же превью PDF файлов для Thunar) (не читает FB2)
     # papers # Современная замена для evince под GTK4. Оба от gnome
     libreoffice
-    hunspell # Проверка орфографии для libreoffice
-    hunspellDicts.ru_RU # Словарь
-    hunspellDicts.en_US # Словарь
+    # hunspell # Проверка орфографии для libreoffice
+    # hunspellDicts.ru_RU # Словарь
+    # hunspellDicts.en_US # Словарь
     calibre # Работа с ebook. Иногда даёт thumbnail в файловом менеджере
     # drawio # Diagrams. Вроде даёт thumbnail в ranger
     spkgs.xournalpp
@@ -358,7 +359,7 @@
     strawberry.strawberry
     obs-studio
     picard # Массовый редактор метаданных музыки
-    mousai
+    # mousai
     spek # Спектрограмма аудио
     qview # Умеет в анимированный webp и avif, но не умеет в apng
     krita
