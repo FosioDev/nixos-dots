@@ -255,13 +255,14 @@
     pwgen jq imagemagick
     gnugrep rsync fastfetch bat
     fzf killall libxml2 brightnessctl
-    miller svt-av1 gawk tokei
+    miller gawk tokei
     gitui fclones timer
     inetutils playerctl libnotify
     btop-rocm btop-cuda
     pkgs2.yt-dlp
     pkgs2.gallery-dl
     mpv-ffmpeg.ffmpeg
+    # mpv-ffmpeg.svt-av1
 
     android-tools
     scrcpy # Стримить мобилу/камеру на пк по usb
