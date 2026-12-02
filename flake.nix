@@ -66,8 +66,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    affinity-nix.url = "github:mrshmllow/affinity-nix";
-    nix-gaming.url = "github:fufexan/nix-gaming";
+    # affinity-nix.url = "github:mrshmllow/affinity-nix";
+    # nix-gaming.url = "github:fufexan/nix-gaming";
   };
 
   outputs = { self, nixpkgs, ... }@inputs: let
