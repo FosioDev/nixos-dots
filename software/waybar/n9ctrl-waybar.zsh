@@ -26,4 +26,4 @@ cls="connected"
 tooltip="AKG N9: ${bat}%"
 (( live == 0 )) && tooltip+=" (cached / asleep)"
 
-printf '{"text": "󰋋 %d%%", "tooltip": "%s", "class": "%s"}\n' "$bat" "$tooltip" "$cls"
+printf '{"text": "󰋋 %d%%", "class": "%s"}\n' "$bat" "$cls"

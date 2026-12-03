@@ -25,4 +25,3 @@ cls="connected"
 [[ -n $charge_icon ]] && cls="charging"
 
 printf '{"text": "󰍽 %d%%%s", "class": "%s"}\n' "$bat" "$charge_icon" "$cls"
-
