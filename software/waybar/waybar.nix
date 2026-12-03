@@ -19,7 +19,7 @@
         modules-center = [ "clock" ];
         modules-right = [
           "sway/scratchpad" "custom/n9ctrl" "custom/mchose"
-          "cpu" "custom/separator" "memory" "custom/separator"
+          "cpu" "custom/separator" "custom/memory" "custom/separator"
           "tray" "custom/separator" "sway/language" "custom/separator"
           "custom/rofi" "custom/separator" "custom/power"
         ];
@@ -116,10 +116,23 @@
           tooltip = false;
         };
 
-        memory = {
+        "custom/memory" = {
           interval = 5;
-          format = " {used:0.1f}G + {swapUsed:0.1f}G";
-          tooltip = false;
+          return-type = "json";
+          exec = ''
+            awk '
+              /^MemTotal:/     { mt = $2 }
+              /^MemAvailable:/ { ma = $2 }
+              /^SwapTotal:/    { st = $2 }
+              /^SwapFree:/     { sf = $2 }
+              END {
+                ru = (mt - ma) / 1048576
+                su = (st - sf) / 1048576
+                printf "{\"text\":\" %.1fG\",\"tooltip\":\"RAM: %.1fG / %.1fG\\nSwap: %.1fG / %.1fG\"}\n",
+                       ru + su, ru, mt / 1048576, su, st / 1048576
+              }
+            ' /proc/meminfo
+          '';
         };
       };
     };
