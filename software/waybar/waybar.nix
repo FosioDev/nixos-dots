@@ -5,7 +5,9 @@
     package = inputs.waybar.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
     settings = {
-      mainBar = {
+      mainBar = let
+        sep = "<span size='50%'> </span><span color='${config.my.colors.base09}'>|</span>";
+      in {
         reload_style_on_change = true;
         layer = "top";
         position = "bottom";
@@ -16,8 +18,7 @@
         modules-left = [ "sway/workspaces" "custom/separator" "sway/window" ];
         modules-center = [ "clock" ];
         modules-right = [
-          "sway/scratchpad" #"custom/separator"
-          "custom/mchose" "custom/separator"
+          "sway/scratchpad" "custom/n9ctrl" "custom/mchose"
           "cpu" "custom/separator" "memory" "custom/separator"
           "tray" "custom/separator" "sway/language" "custom/separator"
           "custom/rofi" "custom/separator" "custom/power"
@@ -30,14 +31,21 @@
         };
 
         "custom/mchose" = {
-          # С информацией при наведении
-          # exec = "${pkgs.writeScript "mchose-waybar" (builtins.readFile ./mchose-waybar.zsh)}";
-
-          # Только заряд, без доп инфы при наведении
-          exec = "${pkgs.writeScript "mchose-waybar" (builtins.readFile ./mchose-waybar-min.zsh)}";
+          exec = "${pkgs.writeScript "mchose-waybar" (builtins.readFile ./mchose-waybar.zsh)}";
           return-type = "json";
-          interval = 30;
-          on-click = "mchose-gui";
+          format = "{}${sep}";
+          hide-empty-text = true;
+          interval = 60;
+          # on-click = "mchose-gui";
+        };
+
+        "custom/n9ctrl" = {
+          exec = "${pkgs.writeScript "n9ctrl-waybar" (builtins.readFile ./n9ctrl-waybar.zsh)}";
+          return-type = "json";
+          format = "{}${sep}";
+          hide-empty-text = true;
+          interval = 60;
+          # on-click = "alacritty -e n9ctrl";
         };
 
         "custom/rofi" = {
@@ -78,23 +86,23 @@
         };
 
         "sway/scratchpad" = {
-            format = "{icon} {count}";
-            show-empty = false;
-            format-icons = ["" ""];
-            tooltip = true;
-            tooltip-format = "{app}: {title}";
+          format = "{icon} {count}${sep}";
+          show-empty = false;
+          format-icons = ["" ""];
+          tooltip = true;
+          tooltip-format = "{app}: {title}";
         };
 
         clock = {
-            tooltip-format = "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>";
-            format = "{:%d %B %Y %H:%M:%S}";
-            format-alt = "{:%d-%m-%Y %H:%M}";
-            interval = 1;
-            calendar = {
-                format = {
-                    today = "<span color='${config.my.colors.base09}'>{}</span>";
-                };
+          tooltip-format = "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>";
+          format = "{:%d %B %Y %H:%M:%S}";
+          format-alt = "{:%d-%m-%Y %H:%M}";
+          interval = 1;
+          calendar = {
+            format = {
+              today = "<span color='${config.my.colors.base09}'>{}</span>";
             };
+          };
         };
 
         tray = {
@@ -155,13 +163,16 @@
           color: ${config.my.colors.base09};
       }
 
-      #custom-mchose.connected {
+      #custom-mchose.connected,
+      #custom-n9ctrl.connected {
         color: ${config.my.colors.base05};
       }
-      #custom-mchose.warning {
+      #custom-mchose.warning,
+      #custom-n9ctrl.warning {
         color: ${config.my.colors.base0A};
       }
-      #custom-mchose.critical {
+      #custom-mchose.critical,
+      #custom-n9ctrl.critical {
         color: ${config.my.colors.base08};
       }
       #custom-mchose.charging {
