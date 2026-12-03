@@ -112,7 +112,7 @@
 
         cpu = {
           interval = 1;
-          format = " {usage}%";
+          format = " {usage:02}%";
           tooltip = false;
         };
 
