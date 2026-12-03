@@ -66,6 +66,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    n9ctrl = {
+      url = "github:fosiodev/n9ctrl";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # nix-gaming.url = "github:fufexan/nix-gaming";
   };
 

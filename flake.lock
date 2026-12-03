@@ -267,6 +267,26 @@
         "type": "github"
       }
     },
+    "n9ctrl": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796327960,
+        "narHash": "sha256-qeQq+vPZ5NpPPZrwHbI3uP4auAxTIYMvVHvOVpH71hs=",
+        "owner": "fosiodev",
+        "repo": "n9ctrl",
+        "rev": "a0d834309af645f5f84883ead9b12beff941268a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "fosiodev",
+        "repo": "n9ctrl",
+        "type": "github"
+      }
+    },
     "nix-filter": {
       "locked": {
         "lastModified": 1757882181,
@@ -409,6 +429,7 @@
         "home-manager": "home-manager",
         "mchose": "mchose",
         "mpv-ffmpeg": "mpv-ffmpeg",
+        "n9ctrl": "n9ctrl",
         "nixpkgs": "nixpkgs",
         "nixpkgs-stable": "nixpkgs-stable",
         "nixpkgs2": "nixpkgs2",
