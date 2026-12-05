@@ -17,10 +17,12 @@
   imports = [
     inputs.mchose.nixosModules.default
     inputs.n9ctrl.nixosModules.default
+    inputs.waybar-climate.nixosModules.default
   ];
 
   hardware.mchose.enable = true;
   hardware.n9ctrl.enable = true;
+  hardware.waybar-climate.enable = true;
 
   environment.systemPackages = [
     # inputs.nix-gaming.packages.${pkgs.stdenv.hostPlatform.system}.osu-stable

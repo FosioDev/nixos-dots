@@ -401,6 +401,7 @@ in {
         # { command = "systemctl --user restart waybar"; always = true; }
         { command = "waybar"; }
         { command = "nm-applet"; }
+        { command = "blueman-applet"; }
         { command = "wl-paste --watch cliphist -max-items 100 store"; }
       ];
     };

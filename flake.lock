@@ -441,7 +441,8 @@
         "swayimg": "swayimg",
         "throne": "throne",
         "uniclip": "uniclip",
-        "waybar": "waybar"
+        "waybar": "waybar",
+        "waybar-climate": "waybar-climate"
       }
     },
     "strawberry": {
@@ -681,6 +682,26 @@
       "original": {
         "owner": "Alexays",
         "repo": "Waybar",
+        "type": "github"
+      }
+    },
+    "waybar-climate": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796485947,
+        "narHash": "sha256-E8s561/Was4XEew6QE+Tysk9FvOBI6at6zDQHZQWvQk=",
+        "owner": "fosiodev",
+        "repo": "waybar-climate",
+        "rev": "2e1773c5042b1203df279787b271f7257acd728b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "fosiodev",
+        "repo": "waybar-climate",
         "type": "github"
       }
     }

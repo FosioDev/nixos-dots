@@ -18,7 +18,9 @@
         modules-left = [ "sway/workspaces" "custom/separator" "sway/window" ];
         modules-center = [ "clock" ];
         modules-right = [
-          "sway/scratchpad" "custom/n9ctrl" "custom/mchose"
+          "sway/scratchpad"
+          "custom/waybar-climate" "custom/separator"
+          "custom/n9ctrl" "custom/mchose"
           "cpu" "custom/separator" "custom/memory" "custom/separator"
           "tray" "custom/separator" "sway/language" "custom/separator"
           "custom/rofi" "custom/separator" "custom/power"
@@ -27,6 +29,13 @@
         "custom/separator" = {
           format = "|";
           interval = "once";
+          tooltip = false;
+        };
+
+        "custom/waybar-climate" = {
+          exec = ''waybar-climate --waybar --warn-color "${config.my.colors.base0A}" --crit-color "${config.my.colors.base08}"'';
+          return-type = "json";
+          restart-interval = 5;
           tooltip = false;
         };
 

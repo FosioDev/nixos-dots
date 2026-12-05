@@ -3,7 +3,10 @@
     networkmanagerapplet # Tray for network manager
   ];
 
-  hardware.bluetooth.enable = true;
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true;
+  };
   services.blueman.enable = true; # Tray for bluetooth
   networking = {
     networkmanager.enable = true;

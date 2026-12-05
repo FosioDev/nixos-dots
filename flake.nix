@@ -71,6 +71,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    waybar-climate = {
+      url = "github:fosiodev/waybar-climate";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # nix-gaming.url = "github:fufexan/nix-gaming";
   };
 
