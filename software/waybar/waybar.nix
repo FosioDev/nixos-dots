@@ -20,7 +20,7 @@
         modules-right = [
           "sway/scratchpad"
           "custom/waybar-climate" "custom/separator"
-          "custom/n9ctrl" "custom/mchose"
+          "custom/devices"
           "cpu" "custom/separator" "custom/memory" "custom/separator"
           "tray" "custom/separator" "sway/language" "custom/separator"
           "custom/rofi" "custom/separator" "custom/power"
@@ -41,22 +41,18 @@
           tooltip = true;
         };
 
-        "custom/mchose" = {
-          exec = "${pkgs.writeScript "mchose-waybar" (builtins.readFile ./mchose-waybar.zsh)}";
+        "custom/devices" = {
+          exec = builtins.concatStringsSep " " [
+            "${pkgs.writeScript "devices-waybar" (builtins.readFile ./devices-waybar.zsh)}"
+            "'${config.my.colors.base0A}'"
+            "'${config.my.colors.base08}'"
+            "'${config.my.colors.base03}'"
+          ];
           return-type = "json";
-          format = "{}${sep}";
+          format = "{} ${sep}";
           hide-empty-text = true;
           interval = 60;
-          # on-click = "mchose-gui";
-        };
-
-        "custom/n9ctrl" = {
-          exec = "${pkgs.writeScript "n9ctrl-waybar" (builtins.readFile ./n9ctrl-waybar.zsh)}";
-          return-type = "json";
-          format = "{}${sep}";
-          hide-empty-text = true;
-          interval = 60;
-          # on-click = "alacritty -e n9ctrl";
+          tooltip = true;
         };
 
         "custom/rofi" = {
@@ -194,34 +190,18 @@
           color: ${config.my.colors.base09};
       }
 
-      #custom-mchose.connected,
-      #custom-n9ctrl.connected {
-        color: ${config.my.colors.base05};
-      }
-      #custom-mchose.warning,
-      #custom-n9ctrl.warning {
-        color: ${config.my.colors.base0A};
-      }
-      #custom-mchose.critical,
-      #custom-n9ctrl.critical {
-        color: ${config.my.colors.base08};
-      }
-      #custom-mchose.charging {
-        color: ${config.my.colors.base0B};
-      }
-
       #custom-rofi {
-          font-size: 20px;
+          font-size: 18px;
           margin-top: 1px;
       }
 
       #custom-power {
-          font-size: 20px;
+          font-size: 18px;
           margin-right: 10px;
       }
 
       #language {
-          font-size: 18px;
+          font-size: 20px;
       }
 
       #workspaces button {
