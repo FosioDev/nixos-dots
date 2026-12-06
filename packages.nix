@@ -250,7 +250,7 @@
 
     zip unzip gnutar p7zip bzip2
     unar unrar-wrapper
-    openssl wget curl git tree
+    openssl wget curl git delta tree
     xdg-utils usbutils exiftool
     f2fs-tools exfat lm_sensors
     pwgen jq imagemagick
