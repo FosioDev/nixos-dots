@@ -692,11 +692,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796485947,
-        "narHash": "sha256-E8s561/Was4XEew6QE+Tysk9FvOBI6at6zDQHZQWvQk=",
+        "lastModified": 1796552342,
+        "narHash": "sha256-2EKpaahEfiOTCvAU4Nz3tO0A24uRc+IMHcHoVqmMh8w=",
         "owner": "fosiodev",
         "repo": "waybar-climate",
-        "rev": "2e1773c5042b1203df279787b271f7257acd728b",
+        "rev": "cdf91c4193edcae127fe234893b09475c1be87dc",
         "type": "github"
       },
       "original": {

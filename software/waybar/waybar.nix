@@ -33,10 +33,12 @@
         };
 
         "custom/waybar-climate" = {
-          exec = ''waybar-climate --waybar --warn-color "${config.my.colors.base0A}" --crit-color "${config.my.colors.base08}"'';
+          exec = ''waybar-climate --waybar-icon --warn-color "${config.my.colors.base0A}" --crit-color "${config.my.colors.base08}"'';
+          # Стоит тонкий пробел "{} " (U+2009), обычный широковат
+          format = "{} ";
           return-type = "json";
           restart-interval = 5;
-          tooltip = false;
+          tooltip = true;
         };
 
         "custom/mchose" = {
@@ -58,13 +60,15 @@
         };
 
         "custom/rofi" = {
-          format = "";
+          # Стоит тонкий пробел "{} " (U+2009), обычный широковат
+          format = " ";
           on-click = "rofi -show drun -show-icons -theme ~/.config/rofi/launcher.rasi";
           tooltip = false;
         };
 
         "custom/power" = {
-          format = "";
+          # Стоит тонкий пробел "{} " (U+2009), обычный широковат
+          format = " ";
           on-click = "${pkgs.rofi-power-menu}/bin/rofi-power-menu";
           tooltip = false;
         };
@@ -146,10 +150,12 @@
       };
     };
 
+    # "JetBrainsMonoNL Nerd Font" (без Mono) цифры 0–9 и буквы всё равно остаются моноширинными
+    # шире стали только сами иконки. Поэтому тут шрифт без mono, чтоб красиво было
     style = ''
       * {
           all: unset;
-          font-family: "JetBrainsMonoNL Nerd Font Mono", monospace;
+          font-family: "JetBrainsMonoNL Nerd Font", monospace;
       }
 
       window#waybar {
@@ -161,6 +167,9 @@
           background-color: ${config.my.colors.base00};
           color: ${config.my.colors.base05};
           border: 1px solid ${config.my.colors.base05};
+      }
+      tooltip label {
+        font-size: 14px;
       }
 
       #tray menu {
