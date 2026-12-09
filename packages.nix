@@ -9,6 +9,7 @@
       device = "nodev";
       efiSupport = true;
       useOSProber = true;
+      memtest86.enable = true;
     };
     efi.canTouchEfiVariables = true;
   };

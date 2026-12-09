@@ -8,15 +8,26 @@
     # Enable OpenGL
     graphics = {
       enable = true;
+      enable32Bit = true;
     };
 
     nvidia = {
       open = true; # Открытый драйвер нвидиа. Обязательно для blackwell+ архитектур
       modesetting.enable = true; # KMS (Kernel Mode Setting). Для корректной работы Wayland и PRIME
-      powerManagement.enable = true; # Позволяет NVIDIA засыпать, когда не используется
-      powerManagement.finegrained = true; # Более тонкое управление питанием (работает на Turing+)
+      # powerManagement.finegrained = true; # Более тонкое управление питанием (PRIME offload)
       nvidiaSettings = false;  # Не ставить nvidia-settings (графическая утилита).
       package = config.boot.kernelPackages.nvidiaPackages.stable;
+
+      # Чтоб power limit не сбрасывался
+      # Если будут проблемы с гибернацией, то офни и задавать лимит автозапуском
+      # через `nvidia-smi -pl` или systemd сервисом
+      nvidiaPersistenced = true;
+
+      # Позволяет NVIDIA засыпать, когда не используется
+      # Подтянет сервисы nvidia-hibernate, nvidia-suspend, nvidia-resume
+      # и параметр NVreg_PreserveVideoMemoryAllocations=1
+      # Нельзя включать tmpfs, каталог /tmp должен быть не в ram, а на ssd
+      powerManagement.enable = true;
     };
 
     nvidia-container-toolkit = {
