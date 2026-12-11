@@ -4,9 +4,9 @@
     ./packages.nix
     # ./inputs.nix
 
-    ./hardware/gpu/amd.nix
+    # ./hardware/gpu/amd.nix
     # ./hardware/gpu/intel.nix
-    # ./hardware/gpu/nvidia.nix
+    ./hardware/gpu/nvidia.nix
 
     # WARN: Удали каталоги браузеров перед созданием симлинка
     # И замаунти диски нужные

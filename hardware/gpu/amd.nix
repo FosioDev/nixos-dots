@@ -31,6 +31,7 @@
     rocmPackages.rocblas
     rocmPackages.hipblas
     rocmPackages.clr
+    btop-rocm
     clinfo # verify that OpenCL is correctly setup
   ];
 }

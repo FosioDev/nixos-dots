@@ -257,10 +257,9 @@
     pwgen jq imagemagick
     gnugrep rsync fastfetch bat
     fzf killall libxml2 brightnessctl
-    miller gawk tokei
-    gitui fclones timer
+    miller gawk tokei pciutils
+    gitui fclones timer aria2
     inetutils playerctl libnotify
-    btop-rocm btop-cuda
     pkgs2.yt-dlp
     pkgs2.gallery-dl
     mpv-ffmpeg.ffmpeg

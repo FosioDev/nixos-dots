@@ -21,7 +21,7 @@
       # Чтоб power limit не сбрасывался
       # Если будут проблемы с гибернацией, то офни и задавать лимит автозапуском
       # через `nvidia-smi -pl` или systemd сервисом
-      nvidiaPersistenced = true;
+      # nvidiaPersistenced = true;
 
       # Позволяет NVIDIA засыпать, когда не используется
       # Подтянет сервисы nvidia-hibernate, nvidia-suspend, nvidia-resume
@@ -35,4 +35,8 @@
 	    package = pkgs.nvidia-container-toolkit;
 	  };
   };
+
+  environment.systemPackages = with pkgs; [
+    btop-cuda
+  ];
 }

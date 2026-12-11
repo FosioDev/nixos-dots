@@ -23,8 +23,9 @@
     syntaxHighlighting.enable = true;
 
     # Замена sddm, запускает sway после логина в tty1
+    # Удали флаг --unsupported-gpu, если видеокарт не от nvidia
     profileExtra = ''
-      [ "$(tty)" = "/dev/tty1" ] && exec sway
+      [ "$(tty)" = "/dev/tty1" ] && exec sway --unsupported-gpu
     '';
 
     shellAliases = let
