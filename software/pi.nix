@@ -1,10 +1,9 @@
 { pi, config, ... }: {
   # shift enter переносы в pi
-  hm.programs.alacritty.settings.keyboard.bindings = [{
-    chars = "\n";
-    key = "Return";
-    mods = "Shift";
-  }];
+  # Полный аналог Alacritty chars = "\n" для Shift+Return:
+  # hm.programs.foot.settings.text-bindings = {
+  #   "\\x0a" = "Shift+Return";
+  # };
 
   environment.systemPackages = with pi; let
     # Библиотеки рантайма

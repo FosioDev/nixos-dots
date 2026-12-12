@@ -115,6 +115,20 @@
   #####################################################
 
   hm.programs = {
+    foot = {
+      enable = true;
+      server.enable = true; # включает systemd user-сервис foot --server
+
+      settings = {
+        main = {
+          pad = "5x5";
+          # term = "xterm-256color";
+        };
+        scrollback = {
+          lines = 10000; # в foot по умолчанию 1000 строк
+        };
+      };
+    };
     alacritty = {
       enable = true;
       settings.window.padding = { x = 5; y = 5; };
@@ -155,6 +169,7 @@
     ## Выше есть настройки, связанные с этими пакетами ##
     #####################################################
 
+    foot
     alacritty ueberzugpp
     kitty
     catfish xfce4-exo # thunar

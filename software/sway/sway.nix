@@ -294,8 +294,8 @@ in {
         "${mod}+Shift+Ctrl+Alt+q" = "exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'";
 
         # Terminal
-        "${mod}+t" = "exec alacritty";
-        "${mod}+Shift+t" = "exec alacritty --class floating_term";
+        "${mod}+t" = "exec footclient";
+        "${mod}+Shift+t" = "exec footclient --app-id floating_term";
 
         # Applications
         "${mod}+a" = "exec rofi -show drun -theme ~/.config/rofi/launcher.rasi";

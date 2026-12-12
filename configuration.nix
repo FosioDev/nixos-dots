@@ -46,7 +46,7 @@
       EDITOR = "nvim";
       VISUAL = "nvim";
       BROWSER = "librewolf";
-      TERMINAL = "alacritty";
+      TERMINAL = "footclient";
     };
     sessionPath = [
       "$HOME/go/bin"

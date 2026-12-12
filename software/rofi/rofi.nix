@@ -3,7 +3,7 @@
 
   hm.programs.rofi = {
     enable = true;
-    terminal = "${pkgs.alacritty}/bin/alacritty";
+    terminal = "${pkgs.foot}/bin/footclient";
     location = "center";
 
     pass = { # https://github.com/carnager/rofi-pass

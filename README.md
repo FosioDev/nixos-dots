@@ -42,6 +42,7 @@ cd nixos-dots
 - Сменить ник в `flake.nix` и выбрать `state`
 - Выбрать GPU в `bundle.nix` и настроить сам конфиг для GPU
 - Если видеокарта не от nvidia, то в файле `zsh.nix` удалить флаг запуска sway `--unsupported-gpu`
+- Выключить лишние `waybar.nix` модули. Например `custom/devices` и `custom/waybar-climate`
 - Выбрать часовой пояс и локаль в `configuration.nix`
 - Настроить монитор в `sway.nix`
 - Если ставишь на виртуалку, то прочитай допы ниже
