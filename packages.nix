@@ -8,10 +8,11 @@
       enable = true;
       device = "nodev";
       efiSupport = true;
+      efiInstallAsRemovable = true; # <-- положили в /EFI/BOOT/BOOTX64.EFI
       useOSProber = true;
       memtest86.enable = true;
     };
-    efi.canTouchEfiVariables = true;
+    efi.canTouchEfiVariables = false; # <-- обязательно false при removable
   };
 
   # Всплывающее меню для ввода пароля
